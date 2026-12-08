@@ -1,0 +1,39 @@
+# Spec Delta
+
+## Purpose
+
+Permite a las apps de alumno recordar, en cada dispositivo, las aulas visitadas, para que el alumno pueda volver
+a ellas sin reintroducir el código.
+
+## ADDED Requirements
+
+### Requirement: Registro automático del historial
+Cuando el alumno conecta a un aula, la app SHALL registrar esa aula (código + etiqueta) en el historial del
+ dispositivo local, sin duplicar entradas ya registradas por código.
+
+#### Scenario: Primera visita a una aula
+- **WHEN** el alumno conecta a un aula nueva
+- **THEN** la app añade una entrada (`código`, `etiqueta: ""`) al historial local
+
+#### Scenario: Vuelta a un aula ya registrada
+- **WHEN** el alumno conecta a un aula cuyo código ya existe en el historial
+- **THEN** la app NO añade una segunda entrada y la existente se mantiene
+
+### Requirement: Edición y borrado del historial
+El alumno SHALL poder editar la etiqueta de una entrada y eliminarla del historial.
+
+#### Scenario: Alumno etiqueta un aula visitada
+- **WHEN** el alumno introduce una etiqueta en una entrada del historial
+- **THEN** la app persiste la etiqueta asociada a esa entrada
+
+#### Scenario: Alumno borra una entrada
+- **WHEN** el alumno borra una entrada del historial
+- **THEN** la entrada deja de aparecer en la lista de aulas visitadas
+
+### Requirement: Persistencia del historial
+El historial SHALL residir en almacenamiento local del dispositivo (no en el servidor) y SHALL sobrevivir a cierres
+de la app.
+
+#### Scenario: Alumno reinicia la app
+- **WHEN** el alumno cierra y reabre la app
+- **THEN** el historial de aulas visitadas se restaura íntegro

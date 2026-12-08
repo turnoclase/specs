@@ -1,0 +1,32 @@
+# autenticacion-anonima Specification
+
+## Purpose
+
+Las aplicaciones cliente de TurnoClase operan sin cuentas propias: se autentican con sesión anónima de Firebase para identificar a cada usuario en tiempo real, de forma idéntica en Android, iOS y la web.
+
+## Requirements
+
+### Requirement: Sesión anónima antes de operar
+Cada app cliente SHALL autenticarse con Firebase Auth (sign-in anónimo) antes de leer o escribir datos, y SHALL usar el UID obtenido para asociar al usuario actual a sus datos.
+
+#### Scenario: Primera conexión
+- **WHEN** el alumno inicia sesión al conectar a un aula
+- **THEN** la app obtiene un UID anónimo y lo usa para actualizar su registro en `alumnos/{uid}`
+
+#### Scenario: Fallo de autenticación
+- **WHEN** la respuesta de Firebase no llega en el límite de tiempo (~10 s)
+- **THEN** la app SHALL mostrar un estado de error de conexión en lugar de quedarse bloqueada
+
+### Requirement: Sesión renovada al reconectar
+Cada app cliente SHALL renovar la sesión con un ID token fresco cada vez que se reconecte a un aula, independientemente de si ya existía un UID previo.
+
+#### Scenario: Reconexión tras recarga de la página
+- **WHEN** la app se recarga y encuentra guardada la sesión (localStorage)
+- **THEN** se autentica nuevamente con un ID token fresco y reutiliza las credenciales guardadas
+
+### Requirement: UID del profesor persistente
+La app del profesor SHALL conservar el UID del profesor entre sesiones (localStorage/preferencias) y SHALL usarlo para localizar y operar sobre sus aulas.
+
+#### Scenario: Volver al profesor después de cerrar
+- **WHEN** el profesor vuelve a abrir la app
+- **THEN** la app restaura el UID guardado y continúa sobre sus aulas con él
