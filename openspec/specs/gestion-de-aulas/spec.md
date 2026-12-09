@@ -9,7 +9,8 @@ Define el ciclo de vida del aula del profesor — creación, configuración (tie
 
 ### Requirement: Crear un aula
 El profesor SHALL poder crear un aula; al crearlo la app SHALL llamar a `nuevoCodigo` y crear un documento en
-`profesores/{uid}/aulas` con `codigo`, `pin` aleatorio de 4 dígitos, `espera` inicial de 5 minutos y `etiqueta` vacía.
+`profesores/{uid}/aulas` con `codigo`, `pin` aleatorio de 4 dígitos y `espera` inicial de 5 minutos.
+La etiqueta no se escribe hasta que el profesor edita el aula.
 
 #### Scenario: Profesor crea una aula nueva
 - **WHEN** el profesor pide crear un aula
@@ -47,14 +48,21 @@ conectar al aula sin ser su propietaria y SHALL conservar las credenciales hasta
 
 #### Scenario: Invitado sale
 - **WHEN** el invitado cierra la sesión de modo invitado
-- **THEN** la app descarta las credenciales guardadas y vuelve al alumno/propietario
+- **THEN** la app descarta las credenciales guardadas y vuelve al propietario
+
+#### Scenario: El invitado opera sobre la cola
+- **WHEN** un invitado está conectado a un aula
+- **THEN** la app muestra el estado compartido y permite operar sobre la cola; las acciones del propietario
+  (etiquetar, tiempo de espera, añadir aulas, borrar y conectar a otra aula) se ocultan
 
 ### Requirement: Navegar entre aulas propias
 El profesor SHALL poder navegar entre sus aulas (anterior/siguiente) sin crear una nueva.
 
 #### Scenario: Profesor cambia de aula
 - **WHEN** el profesor pulsa "siguiente" en sus aulas
-- **THEN** la app conecta al siguiente aula propia, o crea una nueva si no quedan más
+- **THEN** la app conecta al siguiente aula propia
+- **AND** si no queda ninguna aula siguiente, la navegación no crea ni modifica ninguna
+  (la app permanece en el aula actual)
 
 ### Requirement: Borrar un aula
 El profesor SHALL poder borrar un aula propia de su lista.

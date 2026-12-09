@@ -14,11 +14,17 @@ Cada alumno SHALL tener un documento en `alumnos/{uid}` con el campo `nombre` (s
 - **THEN** escribe (merge) `{ nombre }` en `alumnos/{uid}` con el uid de la sesión anónima
 
 ### Requirement: Documento de aula del profesor
-Cada aula SHALL ser un documento en `profesores/{uid}/aulas/{aulaId}` con los campos `codigo` (string, 5 caracteres, único), `timestamp` (Timestamp), `pin` (string, 4 caracteres), `espera` (número, minutos) y `etiqueta` (string).
+Cada aula SHALL ser un documento en `profesores/{uid}/aulas/{aulaId}` con los campos `codigo` (string, 5 caracteres, único), `timestamp` (Timestamp), `pin` (string, 4 caracteres) y `espera` (número, minutos).
+El documento también SHALL soportar `etiqueta` (string) como campo opcional.
 
 #### Scenario: Profesor crea una aula
 - **WHEN** el profesor crea un aula
-- **THEN** la app crea el documento con `codigo` generado por el backend, `pin` aleatorio de 4 caracteres, `espera` inicial de 5 minutos y `etiqueta` vacía
+- **THEN** la app crea el documento con `codigo` generado por el backend, `pin` aleatorio de 4 caracteres y
+  `espera` inicial de 5 minutos; `etiqueta` no se escribe hasta que el profesor edita el aula
+
+#### Scenario: Profesor edita la etiqueta
+- **WHEN** el profesor edita la etiqueta del aula
+- **THEN** la app escribe `etiqueta` en el documento
 
 ### Requirement: Cola de alumnos
 La cola de un aula SHALL ser una subcolección `profesores/{uid}/aulas/{aulaId}/cola` donde cada documento tiene `alumno` (string, uid del alumno) y `timestamp` (Timestamp).

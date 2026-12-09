@@ -61,13 +61,14 @@ El alumno SHALL poder cancelar su turno: la app SHALL borrar su entrada de la co
 - **WHEN** el alumno pulsa cancelar durante el turno
 - **THEN** la app elimina su documento de `cola` y vuelve a la pantalla de conexión
 
-### Requirement: Reconexión tras recarga
-La app SHALL poder reconectar la sesión del alumno después de recargar, usando las credenciales guardadas en
-almacenamiento local.
+### Requirement: Persistencia de credenciales entre arranques
+La app SHALL persistir el código y el nombre del alumno entre sesiones (almacenamiento local del dispositivo)
+y restaurarlos al abrirse.
 
-#### Scenario: Alumno recarga la página
-- **WHEN** el alumno recarga la página y existe un aula guardada
-- **THEN** la app restaura la conexión y mantiene el estado de cola del alumno
+#### Scenario: Alumno reabre la app
+- **WHEN** el alumno reabre la app y existe un aula guardada
+- **THEN** la app restaura el código y el nombre guardados en la pantalla inicial, y el alumno debe volver a
+  pulsar conectar para restablecer la sesión en la cola
 
 ### Requirement: Errores de conexión
 La app SHALL mostrar un error de conexión si Firebase no responde o la búsqueda falla.

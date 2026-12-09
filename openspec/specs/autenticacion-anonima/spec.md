@@ -14,18 +14,21 @@ Cada app cliente SHALL autenticarse con Firebase Auth (sign-in anónimo) antes d
 - **THEN** la app obtiene un UID anónimo y lo usa para actualizar su registro en `alumnos/{uid}`
 
 #### Scenario: Fallo de autenticación
-- **WHEN** la respuesta de Firebase no llega en el límite de tiempo (~10 s)
+- **WHEN** la respuesta de Firebase no llega en el límite de tiempo (unos 10 s para las consultas;
+  hasta 20 s para la renovación de sesión en arranque en frío)
 - **THEN** la app SHALL mostrar un estado de error de conexión en lugar de quedarse bloqueada
 
 ### Requirement: Sesión renovada al reconectar
-Cada app cliente SHALL renovar la sesión con un ID token fresco cada vez que se reconecte a un aula, independientemente de si ya existía un UID previo.
+Cada app cliente SHALL renovar la sesión con un ID token fresco cada vez que se reconecte a un aula,
+independientemente de si ya existía un UID previo.
 
-#### Scenario: Reconexión tras recarga de la página
-- **WHEN** la app se recarga y encuentra guardada la sesión (localStorage)
-- **THEN** se autentica nuevamente con un ID token fresco y reutiliza las credenciales guardadas
+#### Scenario: Reconexión tras recarga
+- **WHEN** la app se recarga y encuentra guardada la sesión (almacenamiento local del dispositivo)
+- **THEN** la app se autentica de nuevo con un ID token fresco y reutiliza las credenciales guardadas
 
 ### Requirement: UID del profesor persistente
-La app del profesor SHALL conservar el UID del profesor entre sesiones (localStorage/preferencias) y SHALL usarlo para localizar y operar sobre sus aulas.
+La app del profesor SHALL conservar el UID del profesor entre sesiones (almacenamiento local del dispositivo)
+y SHALL usarlo para localizar y operar sobre sus aulas.
 
 #### Scenario: Volver al profesor después de cerrar
 - **WHEN** el profesor vuelve a abrir la app
