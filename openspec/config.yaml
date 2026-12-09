@@ -46,4 +46,4 @@ operations:
         Cada commit creado con ayuda de LLM debe incluir SIEMPRE el trailer
         de coautoría del agente y LLM que ha hecho el trabajo, con nombre de modelo y
         proveedor (verificando cada vez cual es el agente y modelo actual).
-        Ejemplo: Co-Authored-By: Pi - Qwen3.8-27B-Uncensored-MLX <noreply@orcarouter>
+        Ejemplo: Co-Authored-By: Pi - mlx-community/Inkling-2-Mini-4bit <noreply@splash>
