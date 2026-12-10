@@ -26,6 +26,15 @@ independientemente de si ya existía un UID previo.
 - **WHEN** la app se recarga y encuentra guardada la sesión (almacenamiento local del dispositivo)
 - **THEN** la app se autentica de nuevo con un ID token fresco y reutiliza las credenciales guardadas
 
+### Requirement: Token de depuración de App Check en desarrollo
+Las apps web en desarrollo local SHALL generar un token de depuración de App Check (UUID v4) impreso en la
+consola del navegador, y SHALL registrarlo con el CLI de Firebase antes de poder autenticar de verdad. El token
+SHALL tratarse como secreto: nunca versionado ni citado aquí (solo el procedimiento).
+
+#### Scenario: Registro del token de desarrollo
+- **WHEN** un desarrollador ejecuta las apps web en local y la consola muestra el token de depuración
+- **THEN** registra el token con `firebase appcheck:debugtokens:create <token> --project turnoclase-eu --app 1:370468907896:web:b4b56f850efea03de5768d` (dentro del workspace de `backend/`) y la app puede conectarse de nuevo a Firebase
+
 ### Requirement: UID del profesor persistente
 La app del profesor SHALL conservar el UID del profesor entre sesiones (almacenamiento local del dispositivo)
 y SHALL usarlo para localizar y operar sobre sus aulas.
