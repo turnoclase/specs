@@ -3,7 +3,7 @@
 ## Purpose
 
 Define el sitio web estático de TurnoClase (Jekyll + Firebase Hosting) que informa a profesores y alumnos sobre la
-aplicación, en inglés y español.
+aplicación, en inglés, español y euskera.
 
 ## Requirements
 
@@ -20,12 +20,16 @@ junto con una página 404.
 - **THEN** la política de privacidad SHALL estar accesible desde el contenido del sitio
 
 ### Requirement: Internacionalización
-El sitio SHALL servir contenido en inglés y español (`en`/`es`) mediante el plugin
+El sitio SHALL servir contenido en inglés, español y euskera (`en`/`es`/`eu`) mediante el plugin
 `jekyll-multiple-languages-plugin`; las imágenes SHALL quedar excluidas de las localizaciones.
 
 #### Scenario: Cambio de idioma
 - **WHEN** un visitante abre la página en español
 - **THEN** el contenido SHALL renderizarse en español
+
+#### Scenario: Euskera disponible
+- **WHEN** un visitante abre la página en euskera
+- **THEN** el contenido SHALL renderizarse en euskera
 
 #### Scenario: Inglés por defecto
 - **WHEN** un visitante abre el sitio sin preferencia de idioma
