@@ -3,7 +3,7 @@
 ## Purpose
 
 Define la estructura del monorepo de TurnoClase (repositorios independientes), el lugar de la fuente de verdad
-(el store `specs`) y las convenciones que gobiernan el desarrollo de cada sub-repositorio.
+(el store `turnoclase-specs`) y las convenciones que gobiernan el desarrollo de cada sub-repositorio.
 
 ## Requirements
 
@@ -24,8 +24,8 @@ SHALL estar excluido del control de versiones raíz mediante `.gitignore` (`*`).
 - **WHEN** se inspecciona el repositorio raíz
 - **THEN** SHALL rastrear solo `AGENTS.md`, `README.md`, `LICENSE` y archivos de configuración de metadatos
 
-### Requirement: Fuente de verdad en el store `specs`
-Los requisitos del proyecto SHALL vivir en el store standalone `specs` (registrado en la máquina); cada sub-repositorio
+### Requirement: Fuente de verdad en el store `turnoclase-specs`
+Los requisitos del proyecto SHALL vivir en el store standalone `turnoclase-specs` (registrado en la máquina; carpeta `specs/`); cada sub-repositorio
 SHALL conservar un `AGENTS.md` como guía operativa mínima que referencia los specs de los que depende.
 
 #### Scenario: Agente consulta la estructura
