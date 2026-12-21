@@ -47,6 +47,10 @@ El backend SHALL mantener en `total/aulas` un documento con el campo `contador` 
 - **WHEN** el backend genera un código de aula
 - **THEN** incrementa `total/aulas.contador` dentro de una transacción y lo lee en la misma transacción
 
+#### Scenario: Contador inexistente
+- **WHEN** el documento `total/aulas` o su campo `contador` no existe
+- **THEN** el backend SHALL crear el documento con `contador: 1`
+
 ### Requirement: Búsqueda de aulas por código
 Las apps cliente SHALL poder localizar una aula por su código sin conocer el path completo, mediante una consulta `collectionGroup('aulas')` con filtro `codigo == XXXXX`.
 

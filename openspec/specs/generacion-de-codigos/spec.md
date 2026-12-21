@@ -20,6 +20,10 @@ Cada llamada exitosa SHALL incrementar `total/aulas.contador` dentro de una tran
 - **WHEN** se llama a `nuevoCodigo` con App Check válido y contador actual 42
 - **THEN** la función SHALL incrementar el contador a 43 y SHALL retornar `{ codigo: "<5+ caracteres>" }` derivado de 43
 
+#### Scenario: Contador inexistente
+- **WHEN** la función se invoca y el documento `total/aulas` o el campo `contador` no existe
+- **THEN** la función SHALL tratar el contador como 0, crear el documento si no existe, incrementarlo a 1 y SHALL retornar `{ codigo: "<5+ caracteres>" }` derivado de 1
+
 ### Requirement: Sin reutilización de códigos
 El sistema SHALL no reutilizar códigos ya emitidos; cada aula nueva SHALL recibir un código correspondiente a un valor de contador distinto.
 
