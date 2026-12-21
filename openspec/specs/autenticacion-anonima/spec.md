@@ -26,6 +26,19 @@ independientemente de si ya existía un UID previo.
 - **WHEN** la app se recarga y encuentra guardada la sesión (almacenamiento local del dispositivo)
 - **THEN** la app se autentica de nuevo con un ID token fresco y reutiliza las credenciales guardadas
 
+### Requirement: Sesiones aisladas por entorno
+Las apps web SHALL conservar por separado las credenciales de Auth y los datos locales de cada entorno,
+de modo que alternar entre Firebase de producción y Emulator Suite no reutilice credenciales del otro entorno.
+La separación SHALL mantener la persistencia de cada sesión al recargar dentro del mismo entorno.
+
+#### Scenario: Cambio de producción al emulador
+- **WHEN** una app web se ejecuta contra el emulador después de haber usado producción en el mismo navegador
+- **THEN** inicia o recupera una sesión propia del emulador sin utilizar el refresh token ni los datos locales de producción
+
+#### Scenario: Recarga dentro del mismo entorno
+- **WHEN** una app web se recarga sin cambiar entre producción y emulador
+- **THEN** conserva la sesión y los datos locales correspondientes a ese entorno
+
 ### Requirement: Token de depuración de App Check en desarrollo
 Las apps web en desarrollo local SHALL generar un token de depuración de App Check (UUID v4) impreso en la
 consola del navegador, y SHALL registrarlo con el CLI de Firebase antes de poder autenticar de verdad. El token
