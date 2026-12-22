@@ -52,3 +52,21 @@ Cuando el alumno selecciona una entrada del histórico en la pantalla de turno, 
 #### Scenario: Persistencia del aula elegida
 - **WHEN** el alumno cambia de aula desde el histórico
 - **THEN** el código del aula elegida queda persistido localmente como el aula actual del dispositivo
+
+### Requirement: Resaltado del aula actualmente conectada
+En la lista de aulas del alumno (panel del modo dividido y sheet/offcanvas del histórico), el badge del código
+del aula actualmente conectada SHALL mostrarse en el mismo color rojo que el botón de salir del aula (`#EC4338`)
+con texto blanco; el resto de entradas SHALL conservar su badge gris por defecto. El resaltado SHALL seguir al aula
+actual cuando el alumno cambia de aula desde el histórico y SHALL desaparecer al abandonar el aula actual.
+
+#### Scenario: Aula actual resaltada
+- **WHEN** el alumno está conectado a un aula y ve la lista de aulas (panel dividido o sheet)
+- **THEN** el badge del código de ese aula se muestra en rojo (`#EC4338`) con texto blanco y las demás entradas conservan el badge gris por defecto
+
+#### Scenario: Cambio de aula desde el histórico
+- **WHEN** el alumno cambia de aula desde el histórico (tap en otra entrada)
+- **THEN** el badge del aula nueva se resalta en rojo y el badge del aula anterior vuelve al badge gris por defecto
+
+#### Scenario: Desconexión del aula actual
+- **WHEN** el alumno abandona el aula actual (pulsa el botón de salir del aula)
+- **THEN** ninguna entrada del historial se muestra resaltada en rojo y todas vuelven al badge gris por defecto
