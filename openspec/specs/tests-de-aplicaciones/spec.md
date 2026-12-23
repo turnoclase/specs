@@ -25,6 +25,19 @@ Las aplicaciones SHALL operar en modo de test conectándose a la suite de emulad
 - **WHEN** un test solicita un nuevo código de aula
 - **THEN** la función `nuevoCodigo` se ejecuta en el emulador de Functions local
 
+### Requirement: Permiso de red local en Android 17
+Las aplicaciones SHALL declarar y solicitar `ACCESS_LOCAL_NETWORK` en builds de debug/test (conectar a los
+emuladores locales) cuando se orienten a Android 17 (SDK 37) o superior. En builds de release no lo SHALL solicitar
+(conectan a Firebase de producción, sin acceso a la red local).
+
+#### Scenario: Otorgamiento automático en tests
+- **WHEN** un test auténtico se ejecuta en Android 17 (SDK 37) o superior
+- **THEN** el test otorga `ACCESS_LOCAL_NETWORK` a la app antes de lanzarla, y la app lo solicita en tiempo de ejecución si no fue otorgado
+
+#### Scenario: Desactivado en SDK 36 o anteriores
+- **WHEN** un test auténtico o una app de debug se ejecutan en SDK 36 o anterior
+- **THEN** no se solicita `ACCESS_LOCAL_NETWORK` (no existe ni es necesario) y el flujo funciona con `INTERNET`
+
 ### Requirement: Tests unitarios sin red
 Las aplicaciones SHALL incluir tests unitarios que ejerciten su lógica pura sin depender de red ni
 de Firebase.
